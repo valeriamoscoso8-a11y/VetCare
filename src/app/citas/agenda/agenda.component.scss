@@ -1,0 +1,610 @@
+
+/* =========================================
+   VETCARE - AGENDA DE CITAS
+   DISEÑO PROFESIONAL + FONDO COMPLETO
+========================================= */
+
+:host {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+
+  --verde: #087b53;
+  --verde-oscuro: #07583e;
+  --verde-claro: #eaf7f0;
+  --texto: #173b2d;
+  --secundario: #718278;
+  --borde: #dcebe3;
+}
+
+/* =========================================
+   ENCABEZADOS
+========================================= */
+
+.titulo {
+  margin: 0 0 14px;
+  color: var(--texto);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.subtitulo-horarios {
+  margin: 20px 0 10px;
+  color: var(--texto);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ayuda {
+  color: var(--secundario);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   DISTRIBUCIÓN PRINCIPAL
+========================================= */
+
+.agenda {
+  display: grid;
+  padding: 24px;
+  gap: 20px;
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: 0;
+}
+
+/* =========================================
+   FORMULARIO Y RESERVA
+========================================= */
+
+.reserva,
+.proximas {
+  padding: 22px;
+  border: 1px solid rgba(207, 231, 220, .9);
+  border-radius: 19px;
+  background: rgba(255, 255, 255, .95);
+  box-shadow: 0 7px 23px rgb(22 66 57 / 8%);
+  backdrop-filter: blur(6px);
+}
+
+.reserva {
+  overflow: hidden;
+}
+
+.detalle-reserva {
+  display: grid;
+  gap: 18px;
+}
+
+.campo-completo {
+  width: 100%;
+}
+
+.motivo {
+  margin-top: 18px;
+}
+
+.boton {
+  height: 49px;
+  border-radius: 11px;
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+/* =========================================
+   CALENDARIO
+========================================= */
+
+.calendario {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  background: rgba(245, 251, 248, .96);
+}
+
+.leyenda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 10px 0 0;
+}
+
+.punto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e49a29;
+}
+
+.texto-error {
+  margin: 5px 0;
+  color: #b3261e;
+  font-size: .8rem;
+}
+
+/* =========================================
+   HORARIOS DISPONIBLES
+========================================= */
+
+.horarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(67px, 1fr));
+  gap: 8px;
+}
+
+.slot {
+  min-width: 0;
+  min-height: 39px;
+  padding: 7px 4px;
+  border: 1px solid #cfe5d8;
+  border-radius: 9px;
+  color: var(--verde);
+  background: #f4faf6;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.slot:hover:not(:disabled) {
+  border-color: var(--verde);
+  background: #e5f5ec;
+  transform: translateY(-2px);
+}
+
+.slot.seleccionado {
+  border-color: var(--verde);
+  color: #fff;
+  background: var(--verde);
+  box-shadow: 0 3px 9px #087b5325;
+}
+
+.slot:disabled {
+  border-color: #e8ece9;
+  color: #aab3ad;
+  background: #f0f2f1;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   PRÓXIMAS CITAS
+========================================= */
+
+.proximas {
+  padding: 22px;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cita {
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 3px 12px rgb(22 66 57 / 5%);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.cita:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgb(22 66 57 / 9%);
+}
+
+.cita-contenido {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px !important;
+}
+
+.cita-datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.cita-datos strong {
+  color: var(--texto);
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.cita-datos > span {
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FECHA Y HORA
+========================================= */
+
+.fecha {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+  color: var(--verde-oscuro);
+  font-size: .8rem;
+  font-weight: 700;
+
+  mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+}
+
+/* =========================================
+   ESTADOS DE LAS CITAS
+========================================= */
+
+.estado-cita {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 5px 0;
+  padding: 6px 11px;
+  border-radius: 30px;
+  font-size: .73rem;
+  font-weight: 800;
+  white-space: nowrap;
+
+  mat-icon {
+    width: 16px;
+    height: 16px;
+    font-size: 16px;
+  }
+}
+
+.estado-programada {
+  color: #2459a6;
+  background: #e8f0ff;
+}
+
+.estado-pendiente {
+  color: #a96508;
+  background: #fff3d9;
+}
+
+.estado-confirmada {
+  color: #087b53;
+  background: #e4f6ec;
+}
+
+.estado-atendida {
+  color: #596579;
+  background: #edf0f4;
+}
+
+.estado-cancelada {
+  color: #bd3030;
+  background: #ffebeb;
+}
+
+/* =========================================
+   ACCIONES DE LAS CITAS
+========================================= */
+
+.acciones-cita {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 15px 15px;
+}
+
+.acciones-cita button {
+  border-radius: 9px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.selector-estado {
+  min-width: 150px;
+}
+
+/* =========================================
+   RESUMEN DE ESTADOS
+========================================= */
+
+.resumen-estados {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.tarjeta-estado {
+  padding: 13px;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .96);
+}
+
+.tarjeta-estado strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--texto);
+  font-size: 1.35rem;
+}
+
+.tarjeta-estado span {
+  color: var(--secundario);
+  font-size: .72rem;
+}
+
+/* =========================================
+   MENSAJES Y ESTADOS VACÍOS
+========================================= */
+
+.sin-citas {
+  padding: 24px 12px;
+  border: 1px dashed #cfe3d7;
+  border-radius: 13px;
+  color: var(--secundario);
+  background: rgba(247, 251, 248, .95);
+  text-align: center;
+}
+
+.sin-citas mat-icon {
+  color: var(--verde);
+  font-size: 32px;
+}
+
+/* =========================================
+   COMPUTADORAS
+========================================= */
+
+@media (min-width: 900px) {
+
+  .agenda {
+    grid-template-columns: minmax(0, 2.2fr) minmax(290px, 1fr);
+  }
+
+  .detalle-reserva {
+    grid-template-columns: minmax(225px, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .subtitulo-horarios {
+    margin-top: 0;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 899px) {
+
+  .reserva,
+  .proximas {
+    padding: 17px;
+  }
+
+  .detalle-reserva {
+    grid-template-columns: 1fr;
+  }
+
+  .subtitulo-horarios {
+    margin-top: 20px;
+  }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 600px) {
+
+  .agenda {
+    padding: 10px;
+  }
+
+  .resumen-estados {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cita-contenido {
+    flex-wrap: wrap;
+  }
+
+  .acciones-cita {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .acciones-cita button {
+    width: 100%;
+  }
+
+  .calendario {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .horarios {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .cita,
+  .slot {
+    transition: none;
+  }
+
+  .cita:hover,
+  .slot:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+
+/* Controles para gestionar el estado y registrar la atención */
+.acciones-cita {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 15px 15px;
+}
+
+.rotulo-acciones {
+  width: 100%;
+  color: var(--secundario);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.acciones-cita button {
+  min-height: 36px;
+  border-radius: 9px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.form-atencion-agenda {
+  display: grid;
+  gap: 8px;
+  margin: 0 15px 16px;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: 13px;
+  background: #f5fbf8;
+}
+
+.form-atencion-agenda h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--texto);
+  font-size: .95rem;
+  font-weight: 800;
+}
+
+.form-atencion-agenda h3 mat-icon {
+  color: var(--verde);
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .acciones-cita {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .acciones-cita button,
+  .acciones-formulario button {
+    width: 100%;
+  }
+
+  .acciones-formulario {
+    flex-direction: column-reverse;
+  }
+}
+
+
+/* RENOVACIÓN VISUAL VETCARE — AGENDA */
+.agenda { gap: 24px; padding: 20px 10px 34px; }
+.reserva, .proximas {
+  border: 1px solid rgba(179,222,203,.9);
+  border-radius: 25px;
+  background: linear-gradient(150deg, rgba(255,255,255,.98), rgba(237,250,244,.96));
+  box-shadow: 0 16px 38px rgba(20,87,62,.12);
+}
+.reserva { padding: 27px; }
+.proximas { padding: 25px; background: linear-gradient(155deg,#f9fffc,#e8f7f0); }
+.titulo { font-size: 1.45rem; color: #164635; }
+.subtitulo-horarios { color: #176b4e; font-size: 1.08rem; }
+.calendario {
+  max-width: 390px;
+  border: 1px solid #bfe5d2;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#f2fff8,#e4f5ed);
+  box-shadow: inset 0 1px 0 #fff, 0 8px 22px rgba(23,120,81,.08);
+  padding: 8px;
+}
+:host ::ng-deep .calendario .mat-calendar {
+  width: 100%;
+  height: auto;
+  min-height: 340px;
+}
+:host ::ng-deep .calendario .mat-calendar-body-selected {
+  background: linear-gradient(145deg,#0aa879,#08734f);
+  box-shadow: 0 4px 10px rgba(8,123,83,.25);
+}
+:host ::ng-deep .calendario .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border-color: #0a9b70;
+}
+.slot {
+  min-height: 43px;
+  border: 1px solid #b9e2cd;
+  border-radius: 12px;
+  color: #087b53;
+  background: linear-gradient(145deg,#fff,#effaf4);
+  font-size: .82rem;
+  box-shadow: 0 3px 8px rgba(17,91,61,.05);
+}
+.slot.seleccionado {
+  color: #fff;
+  border-color: #087b53;
+  background: linear-gradient(135deg,#0aa879,#07583e);
+  box-shadow: 0 6px 14px rgba(8,123,83,.22);
+}
+.slot:disabled { opacity: .62; border-radius: 10px; }
+.cita {
+  border: 1px solid #d4eadf;
+  border-radius: 19px;
+  background: linear-gradient(145deg,#fff,#f5fcf8);
+  box-shadow: 0 7px 18px rgba(24,87,62,.07);
+}
+.cita-contenido { padding: 18px !important; }
+.cita-datos strong { color: #164b38; font-size: 1rem; }
+.estado-cita { padding: 7px 12px; }
+.acciones-cita { padding: 8px 18px 18px; gap: 9px; }
+.acciones-cita button { min-height: 39px; border-radius: 11px; }
+.form-atencion-agenda { border-radius: 17px; background: linear-gradient(135deg,#e4f8ed,#edf4ff); }
+.boton { min-height: 54px; border-radius: 14px; font-size: 1rem; box-shadow: 0 8px 18px rgba(8,123,83,.18); }
+
+@media (min-width: 1200px) {
+  .agenda { grid-template-columns: minmax(0,2fr) minmax(340px,.92fr); gap: 26px; }
+  .detalle-reserva { grid-template-columns: minmax(280px, .95fr) minmax(0,1.05fr); gap: 25px; }
+}
+@media (max-width: 899px) {
+  .agenda { padding: 12px 0 25px; }
+  .reserva, .proximas { border-radius: 20px; }
+}
+@media (max-width: 600px) {
+  .reserva, .proximas { padding: 16px; }
+  .calendario { padding: 3px; }
+  .cita-contenido { padding: 13px !important; }
+}

@@ -1,0 +1,36 @@
+<section class="login" aria-labelledby="titulo-login">
+  <mat-card class="panel formulario" appearance="outlined">
+    <mat-card-content>
+      <h1 id="titulo-login">Bienvenido a VetCare</h1>
+      <p class="texto-intro">Ingresa a tu cuenta para continuar.</p>
+      <form [formGroup]="form" (ngSubmit)="ingresar()" novalidate>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="correo@ejemplo.com" autocomplete="username" />
+          <mat-icon matSuffix>mail</mat-icon>
+          <mat-error>Ingresa un correo electrónico válido.</mat-error>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Contraseña</mat-label>
+          <input matInput formControlName="clave" autocomplete="current-password" [type]="ocultarClave ? 'password' : 'text'" />
+          <button mat-icon-button matSuffix type="button" (click)="ocultarClave = !ocultarClave" [attr.aria-label]="ocultarClave ? 'Mostrar contraseña' : 'Ocultar contraseña'">
+            <mat-icon>{{ ocultarClave ? 'visibility' : 'visibility_off' }}</mat-icon>
+          </button>
+          <mat-error>Escribe tu contraseña.</mat-error>
+        </mat-form-field>
+        <div *ngIf="error" class="aviso aviso-error" role="alert">{{ error }}</div>
+        <button mat-flat-button color="primary" type="submit" class="campo-completo boton" [disabled]="cargando || cargandoGoogle">
+          {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
+        </button>
+      </form>
+
+      <div class="separador-google"><span>o continúa con</span></div>
+      <button mat-stroked-button type="button" class="campo-completo boton-google"
+        (click)="ingresarConGoogle()" [disabled]="cargando || cargandoGoogle">
+        <span class="google-g" aria-hidden="true">G</span>
+        {{ cargandoGoogle ? 'Conectando con Google...' : 'Iniciar sesión con Google' }}
+      </button>
+      <p class="enlace-registro">¿No tienes una cuenta? <a routerLink="/registro">Regístrate aquí</a></p>
+    </mat-card-content>
+  </mat-card>
+</section>

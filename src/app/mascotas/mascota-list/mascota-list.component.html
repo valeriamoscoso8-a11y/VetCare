@@ -1,0 +1,90 @@
+<section class="panel-control d-flex flex-wrap align-items-center justify-content-between gap-3">
+  <div class="titulo-control d-flex align-items-center gap-3">
+    <div class="icono-control"><img src="assets/vetcare-logo-mascota.png" alt="VetCare" /></div>
+    <div><span class="sobretitulo">GESTIÓN DE PACIENTES</span><h1>Panel de mascotas</h1><p>Administra pacientes, fichas clínicas y controles de salud.</p></div>
+  </div>
+  <a mat-flat-button color="primary" routerLink="/mascotas/nueva">
+    <mat-icon>add</mat-icon> Registrar mascota
+  </a>
+</section>
+
+<div class="rejilla-estadisticas" *ngIf="resumen$ | async as r">
+  <app-tarjeta-dato [valor]="r.mascotas" etiqueta="Mascotas" icono="pets" />
+  <app-tarjeta-dato [valor]="r.pendientes" class="dato-citas" etiqueta="Citas pendientes" icono="event" />
+  <app-tarjeta-dato [valor]="r.proximas" class="dato-proximas" etiqueta="En las próximas 24 h" icono="notifications_active" />
+  <app-tarjeta-dato [valor]="r.atendidas" class="dato-atenciones" etiqueta="Atenciones realizadas" icono="medical_services" />
+</div>
+
+<section class="herramientas-listado d-flex flex-wrap align-items-center gap-3">
+  <div class="busqueda-principal">
+    <mat-icon>search</mat-icon>
+    <input id="buscar-mascota" type="search" placeholder="Buscar por nombre, raza, propietario o DNI..." [formControl]="busqueda" />
+    <button mat-button type="button" *ngIf="busqueda.value" (click)="busqueda.setValue('')">Limpiar</button>
+  </div>
+  <mat-form-field appearance="outline" class="filtro-especie">
+    <mat-label>Filtrar especie</mat-label>
+    <mat-select [formControl]="especie">
+      <mat-option value="todas">Todas las especies</mat-option>
+      <mat-option value="perro">Perros</mat-option>
+      <mat-option value="gato">Gatos</mat-option>
+      <mat-option value="ave">Aves</mat-option>
+      <mat-option value="conejo">Conejos</mat-option>
+      <mat-option value="otro">Otros</mat-option>
+    </mat-select>
+  </mat-form-field>
+</section>
+
+<div class="contenido-dashboard">
+<main class="zona-pacientes">
+  <div class="titulo-listado d-flex flex-wrap align-items-center justify-content-between gap-2"><div><h2>Pacientes registrados</h2><p class="ayuda">Consulta y administra las fichas de tus pacientes.</p></div><span class="contador-pacientes" *ngIf="mascotas$ | async as lista">{{ lista.length }} pacientes</span></div>
+<ng-container *ngIf="mascotas$ | async as mascotas">
+  <app-estado-vacio
+    *ngIf="mascotas.length === 0"
+    icono="search_off"
+    titulo="No encontramos mascotas"
+    mensaje="Prueba con otro nombre o registra una mascota nueva."
+  >
+    <a mat-flat-button color="primary" routerLink="/mascotas/nueva">Registrar mascota</a>
+  </app-estado-vacio>
+
+  <div class="rejilla tarjetas-dashboard" *ngIf="mascotas.length > 0">
+    <mat-card *ngFor="let m of mascotas" class="panel tarjeta-mascota" [attr.data-especie]="m.especie" appearance="outlined">
+      <div class="foto-paciente">
+        <img *ngIf="m.foto || fotoReferencial(m.especie, m.raza)" [src]="m.foto || fotoReferencial(m.especie, m.raza)" [alt]="'Fotografía de ' + m.nombre" />
+        <app-avatar-mascota *ngIf="!m.foto && !fotoReferencial(m.especie, m.raza)" [especie]="m.especie" [tamano]="82" />
+        <span class="etiqueta-especie">{{ m.especie | titlecase }}</span>
+      </div>
+      <mat-card-content>
+        <div class="nombre-paciente"><div><h3>{{ m.nombre }}</h3><p>{{ m.raza }} · {{ m.fechaNacimiento | edadMascota }}</p></div><span class="punto-activo"><i></i> Registrado</span></div>
+        <div class="dato-propietario d-flex align-items-center gap-2"><mat-icon>person_outline</mat-icon><div><strong>{{ m.dueno.nombre }}</strong><span>Propietario · DNI {{ m.dueno.dni }}</span></div></div>
+        <div class="dato-propietario d-flex align-items-center gap-2"><mat-icon>call</mat-icon><div><strong>{{ m.dueno.telefono }}</strong><span>Teléfono de contacto</span></div></div>
+        <div class="salud-paciente">
+          <div><mat-icon>vaccines</mat-icon><span><b>Vacunas:</b> {{ m.vacunas || 'Sin información registrada' }}</span></div>
+          <div><mat-icon>event_available</mat-icon><span><b>Próxima revisión:</b> {{ m.proximaRevision ? fechaLegible(m.proximaRevision) : 'Por programar' }}</span></div>
+        </div>
+      </mat-card-content>
+      <mat-card-actions class="acciones-paciente d-flex flex-wrap align-items-center gap-2">
+        <a mat-stroked-button [routerLink]="['/mascotas', m.id, 'historial']" matTooltip="Consultar ficha e historial"><mat-icon>folder_open</mat-icon> Ficha clínica</a>
+        <a mat-flat-button color="primary" routerLink="/citas" [queryParams]="{ mascotaId: m.id }"><mat-icon>calendar_add_on</mat-icon> Cita</a>
+        <button mat-icon-button type="button" aria-label="Editar mascota" matTooltip="Editar registro" (click)="editar(m.id)"><mat-icon>edit</mat-icon></button>
+        <button mat-icon-button type="button" color="warn" aria-label="Eliminar mascota" matTooltip="Eliminar registro" (click)="eliminar(m.id, m.nombre)"><mat-icon>delete_outline</mat-icon></button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</ng-container>
+</main>
+<aside class="panel-lateral">
+  <div class="lateral-titulo d-flex align-items-center gap-3"><span class="icono-lateral"><mat-icon>health_and_safety</mat-icon></span><div><h2>Seguimiento de salud</h2><p>Agenda y próximos controles</p></div></div>
+  <ng-container *ngIf="proximas$ | async as proximas">
+    <div *ngIf="proximas.length === 0" class="sin-proximas"><mat-icon>event_available</mat-icon><strong>Todo tranquilo por ahora</strong><span>No hay citas pendientes registradas.</span></div>
+    <div class="proxima-cita" *ngFor="let item of proximas">
+      <div class="fecha-cita"><strong>{{ diaCita(item.cita.fecha) }}</strong><span>{{ mesCita(item.cita.fecha) }}</span></div>
+      <div class="detalle-cita"><strong>{{ item.mascota?.nombre || 'Paciente' }}</strong><span>{{ item.cita.motivo }}</span><small>{{ item.cita.hora }} h</small></div>
+    </div>
+  </ng-container>
+  <mat-divider></mat-divider>
+  <div class="recordatorio alert alert-info d-flex align-items-start gap-2 mb-3" role="note"><mat-icon>info</mat-icon><p>Mantén actualizadas las vacunas y fechas de revisión de cada paciente.</p></div>
+  <a mat-stroked-button color="primary" routerLink="/mascotas/historial"><mat-icon>medical_information</mat-icon> Abrir historial clínico</a>
+</aside>
+</div>
+

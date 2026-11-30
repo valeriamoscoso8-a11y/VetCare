@@ -1,0 +1,20 @@
+<app-encabezado-pagina titulo="Historial clínico" subtitulo="Selecciona una mascota para consultar sus citas, diagnósticos y tratamientos" icono="medical_information">
+  <a mat-stroked-button routerLink="/mascotas/listado"><mat-icon>pets</mat-icon> Ver mascotas</a>
+</app-encabezado-pagina>
+
+<ng-container *ngIf="mascotas$ | async as mascotas">
+  <app-estado-vacio *ngIf="mascotas.length === 0" icono="folder_off" titulo="Todavía no hay mascotas registradas" mensaje="Registra una mascota para comenzar a construir su historial clínico.">
+    <a mat-flat-button color="primary" routerLink="/mascotas/nueva">Registrar mascota</a>
+  </app-estado-vacio>
+  <div class="rejilla" *ngIf="mascotas.length > 0">
+    <mat-card class="panel tarjeta-historial" appearance="outlined" *ngFor="let mascota of mascotas">
+      <mat-card-content>
+        <div class="cabecera-historial">
+          <app-avatar-mascota [especie]="mascota.especie" [tamano]="76" />
+          <div class="datos-mascota"><span class="tipo-ficha">EXPEDIENTE CLÍNICO</span><h2>{{ mascota.nombre }}</h2><p class="ayuda">{{ mascota.descripcion }}</p><p class="ayuda">Responsable: {{ mascota.dueno.nombre }}</p></div>
+        </div>
+      </mat-card-content>
+      <mat-card-actions><a mat-flat-button color="primary" [routerLink]="['/mascotas', mascota.id, 'historial']"><mat-icon>history</mat-icon> Abrir historial clínico</a></mat-card-actions>
+    </mat-card>
+  </div>
+</ng-container>

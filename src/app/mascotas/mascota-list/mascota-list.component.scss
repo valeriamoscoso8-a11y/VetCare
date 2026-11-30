@@ -1,0 +1,1116 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  --verde: #087b53;
+  --verde-oscuro: #07583e;
+  --verde-claro: #eaf7f0;
+  --texto: #173b2d;
+  --texto-secundario: #718278;
+  --borde: #dcebe3;
+  --sombra: 0 8px 25px rgba(20, 70, 48, .07);
+  color: var(--texto);
+}
+
+/* ==============================
+   ENCABEZADO PRINCIPAL
+================================ */
+
+.panel-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  border: 1px solid #cfe9dc;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #e4f6ed, #f8fffb 65%, #ffffff);
+  box-shadow: var(--sombra);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-control::after {
+  content: "🐾";
+  position: absolute;
+  right: 245px;
+  bottom: -28px;
+  font-size: 115px;
+  opacity: .045;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.titulo-control {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.icono-control {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  border-radius: 19px;
+  color: var(--verde);
+  background: #fff;
+  box-shadow: 0 5px 16px #087b531b;
+}
+
+.icono-control mat-icon {
+  font-size: 34px;
+  width: 34px;
+  height: 34px;
+}
+
+.sobretitulo {
+  color: var(--verde);
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.titulo-control h1 {
+  margin: 5px 0;
+  color: var(--texto);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.titulo-control p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: .9rem;
+}
+
+.panel-control > a {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 0 21px;
+  border-radius: 30px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px #087b5320;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.panel-control > a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px #087b5330;
+}
+
+/* ==============================
+   ESTADÍSTICAS
+================================ */
+
+.rejilla-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 23px;
+}
+
+.rejilla-estadisticas app-tarjeta-dato {
+  display: block;
+  min-width: 0;
+  padding: 19px 18px;
+  border: 1px solid var(--borde);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(20, 70, 48, .055);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.rejilla-estadisticas app-tarjeta-dato:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(20, 70, 48, .10);
+}
+
+.dato-citas {
+  --dato-fondo: #eaf2ff;
+  --dato-icono: #2865b7;
+}
+
+.dato-proximas {
+  --dato-fondo: #fff5df;
+  --dato-icono: #a36a09;
+}
+
+.dato-atenciones {
+  --dato-fondo: #f0eafa;
+  --dato-icono: #7650a5;
+}
+
+/* ==============================
+   BUSCADOR Y FILTROS
+================================ */
+
+.herramientas-listado {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.busqueda-principal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 180px;
+  height: 53px;
+  padding: 0 17px;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px #174b3010;
+  color: var(--verde);
+  transition: border .2s, box-shadow .2s;
+}
+
+.busqueda-principal:focus-within {
+  border-color: var(--verde);
+  box-shadow: 0 0 0 4px #087b5315;
+}
+
+.busqueda-principal > mat-icon {
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.busqueda-principal input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: var(--texto);
+  background: transparent;
+  font: inherit;
+  font-size: .9rem;
+}
+
+.busqueda-principal input::placeholder {
+  color: #99a89f;
+}
+
+.filtro-especie {
+  width: 215px;
+  flex: 0 0 215px;
+}
+
+/* ==============================
+   DISTRIBUCIÓN DEL DASHBOARD
+================================ */
+
+.contenido-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 23px;
+}
+
+.zona-pacientes {
+  min-width: 0;
+}
+
+.titulo-listado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.titulo-listado h2 {
+  margin: 0 0 5px;
+  color: var(--texto);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.titulo-listado p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: .82rem;
+}
+
+.contador-pacientes {
+  padding: 7px 13px;
+  border: 1px solid #d5eee1;
+  border-radius: 30px;
+  color: var(--verde);
+  background: var(--verde-claro);
+  font-size: .75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ==============================
+   TARJETAS DE MASCOTAS
+================================ */
+
+.tarjetas-dashboard {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr));
+  gap: 18px;
+}
+
+.tarjeta-mascota {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 17px rgba(22, 66, 57, .06);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.tarjeta-mascota:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 27px rgba(22, 66, 57, .12);
+}
+
+.foto-paciente {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 190px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #e8f5eb, #d9ecda);
+}
+
+.foto-paciente img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.tarjeta-mascota:hover .foto-paciente img {
+  transform: scale(1.045);
+}
+
+.etiqueta-especie {
+  position: absolute;
+  left: 13px;
+  bottom: 12px;
+  padding: 6px 12px;
+  border: 1px solid #ffffffaa;
+  border-radius: 30px;
+  color: #087b53;
+  background: #ffffffed;
+  font-size: .72rem;
+  font-weight: 800;
+  box-shadow: 0 3px 9px #00000012;
+}
+
+.tarjeta-mascota[data-especie='gato'] .etiqueta-especie {
+  color: #68468e;
+}
+
+.tarjeta-mascota[data-especie='ave'] .etiqueta-especie {
+  color: #91600b;
+}
+
+.tarjeta-mascota mat-card-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 17px 17px 9px;
+}
+
+.nombre-paciente {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.nombre-paciente h3 {
+  margin: 0 0 5px;
+  color: var(--texto);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.nombre-paciente p {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: .76rem;
+}
+
+.punto-activo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 30px;
+  color: #16734f;
+  background: #eaf7ef;
+  font-size: .65rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.punto-activo i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #21a36c;
+}
+
+/* Datos del propietario */
+
+.dato-propietario {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 12px 0;
+  color: var(--verde);
+}
+
+.dato-propietario mat-icon {
+  width: 19px;
+  height: 19px;
+  font-size: 19px;
+}
+
+.dato-propietario div {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dato-propietario strong {
+  color: #34483d;
+  font-size: .79rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.dato-propietario span {
+  margin-top: 3px;
+  color: #87958c;
+  font-size: .69rem;
+}
+
+/* Vacunas y revisiones */
+
+.salud-paciente {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #e5f1e9;
+  border-radius: 12px;
+  background: #f4faf6;
+}
+
+.salud-paciente div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #63766b;
+  font-size: .72rem;
+  line-height: 1.5;
+}
+
+.salud-paciente mat-icon {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  font-size: 17px;
+  color: var(--verde);
+}
+
+.salud-paciente b {
+  color: #355244;
+}
+
+/* Botones de cada mascota */
+
+.acciones-paciente {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 9px 13px 15px;
+}
+
+.acciones-paciente a {
+  min-width: 0;
+  font-size: .72rem;
+  font-weight: 700;
+  border-radius: 9px;
+}
+
+.acciones-paciente a mat-icon {
+  margin-right: 3px;
+}
+
+.acciones-paciente button {
+  margin-left: auto;
+}
+
+.acciones-paciente button + button {
+  margin-left: 0;
+}
+
+/* ==============================
+   PANEL LATERAL DE SALUD
+================================ */
+
+.panel-lateral {
+  position: sticky;
+  top: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--borde);
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+
+.lateral-titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf3ef;
+}
+
+.icono-lateral {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  color: var(--verde);
+  background: var(--verde-claro);
+}
+
+.lateral-titulo h2 {
+  margin: 0 0 4px;
+  color: var(--texto);
+  font-size: .95rem;
+  font-weight: 800;
+}
+
+.lateral-titulo p {
+  margin: 0;
+  color: #829087;
+  font-size: .7rem;
+}
+
+.proxima-cita {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf2ef;
+}
+
+.fecha-cita {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 50px;
+  flex: 0 0 46px;
+  border-radius: 12px;
+  color: var(--verde);
+  background: var(--verde-claro);
+}
+
+.fecha-cita strong {
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+.fecha-cita span {
+  margin-top: 3px;
+  font-size: .62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.detalle-cita {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.detalle-cita strong {
+  color: #31483b;
+  font-size: .8rem;
+}
+
+.detalle-cita span {
+  overflow: hidden;
+  color: #77877e;
+  font-size: .69rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detalle-cita small {
+  margin-top: 4px;
+  color: var(--verde);
+  font-size: .69rem;
+  font-weight: 800;
+}
+
+.sin-proximas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 25px 8px;
+  color: #718278;
+  text-align: center;
+}
+
+.sin-proximas mat-icon {
+  color: var(--verde);
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+}
+
+.sin-proximas strong {
+  color: #385246;
+  font-size: .8rem;
+}
+
+.sin-proximas span {
+  font-size: .7rem;
+}
+
+.recordatorio {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #e1f0e6;
+  border-radius: 12px;
+  color: #557264;
+  background: #f1f8f4;
+}
+
+.recordatorio mat-icon {
+  flex-shrink: 0;
+  color: var(--verde);
+}
+
+.recordatorio p {
+  margin: 0;
+  font-size: .71rem;
+  line-height: 1.5;
+}
+
+.panel-lateral > a {
+  width: 100%;
+  min-height: 42px;
+  border-radius: 10px;
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+/* ==============================
+   ESTADOS VACÍOS
+================================ */
+
+app-estado-vacio {
+  display: block;
+  margin: 15px 0;
+}
+
+/* ==============================
+   RESPONSIVE - TABLETS
+================================ */
+
+@media (max-width: 1100px) {
+  .contenido-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel-lateral {
+    position: static;
+  }
+
+  .rejilla-estadisticas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==============================
+   RESPONSIVE - CELULARES
+================================ */
+
+@media (max-width: 650px) {
+  .panel-control {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .titulo-control {
+    gap: 12px;
+  }
+
+  .icono-control {
+    width: 51px;
+    height: 51px;
+    flex-basis: 51px;
+  }
+
+  .titulo-control p {
+    line-height: 1.5;
+  }
+
+  .panel-control > a {
+    width: 100%;
+  }
+
+  .rejilla-estadisticas {
+    gap: 10px;
+  }
+
+  .rejilla-estadisticas app-tarjeta-dato {
+    padding: 13px 10px;
+  }
+
+  .herramientas-listado {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .busqueda-principal {
+    width: auto;
+  }
+
+  .filtro-especie {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .titulo-listado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tarjetas-dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .foto-paciente {
+    height: 210px;
+  }
+
+  .acciones-paciente a {
+    flex: 1;
+  }
+
+  .panel-lateral {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .rejilla-estadisticas {
+    grid-template-columns: 1fr;
+  }
+
+  .nombre-paciente {
+    flex-direction: column;
+  }
+}
+
+/* Respetar preferencias de movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta-mascota,
+  .foto-paciente img,
+  .panel-control > a,
+  .rejilla-estadisticas app-tarjeta-dato {
+    transition: none;
+  }
+}
+
+/* RENOVACIÓN VISUAL VETCARE: se conservan las reglas y funciones originales */
+
+.panel-control {
+  background:
+    radial-gradient(circle at 88% 20%, rgba(89,190,151,.18), transparent 23%),
+    linear-gradient(120deg, #d9f5e9 0%, #effcf6 48%, #e6f2ff 100%);
+  border-color: #bfe6d4;
+  box-shadow: 0 12px 30px rgba(18,105,73,.10);
+}
+.icono-control {
+  color: #fff;
+  background: linear-gradient(145deg, #0b9b70, #07583e);
+  box-shadow: 0 9px 20px rgba(8,123,83,.24);
+}
+.icono-control mat-icon { font-size: 38px; width: 38px; height: 38px; }
+.sobretitulo {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: rgba(255,255,255,.72);
+}
+.panel-control > a {
+  background: linear-gradient(135deg, #0b9b70, #07583e) !important;
+  box-shadow: 0 7px 18px rgba(8,123,83,.22);
+}
+
+/* Evita la tarjeta blanca doble y colorea la superficie interna */
+.rejilla-estadisticas app-tarjeta-dato {
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.rejilla-estadisticas app-tarjeta-dato:hover { box-shadow: none; }
+
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .dato {
+  position: relative;
+  min-height: 132px;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  box-shadow: 0 9px 23px rgba(25,72,57,.09);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .dato::after {
+  content: "";
+  position: absolute;
+  width: 115px;
+  height: 115px;
+  right: -34px;
+  bottom: -48px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.38);
+  pointer-events: none;
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato:hover .dato {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 28px rgba(25,72,57,.14);
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .icono {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 19px;
+  box-shadow: 0 6px 16px rgba(30,65,54,.10);
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .icono mat-icon {
+  width: 34px;
+  height: 34px;
+  font-size: 34px;
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .vet-icono { width: 43px; height: 43px; }
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato strong {
+  position: relative;
+  z-index: 1;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .dato > div > span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 5px;
+  color: #526c61;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+/* Verde: total de mascotas */
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato:first-child .dato {
+  color: #07583e;
+  background: linear-gradient(135deg, #dff8eb, #bcebd5);
+  border-color: #b4e8ce;
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato:first-child .icono {
+  --dato-fondo: #fff;
+  --dato-icono: #07875d;
+}
+/* Azul: citas pendientes */
+:host ::ng-deep .rejilla-estadisticas .dato-citas .dato {
+  color: #2457a7;
+  background: linear-gradient(135deg, #e6efff, #cbdcff);
+  border-color: #c4d7ff;
+}
+:host ::ng-deep .rejilla-estadisticas .dato-citas .icono {
+  --dato-fondo: #fff;
+  --dato-icono: #3269c5;
+}
+/* Ámbar: próximas 24 horas */
+:host ::ng-deep .rejilla-estadisticas .dato-proximas .dato {
+  color: #8b5700;
+  background: linear-gradient(135deg, #fff4d9, #ffe4a9);
+  border-color: #f7dfa5;
+}
+:host ::ng-deep .rejilla-estadisticas .dato-proximas .icono {
+  --dato-fondo: #fff;
+  --dato-icono: #d18a0b;
+}
+/* Violeta: atenciones realizadas */
+:host ::ng-deep .rejilla-estadisticas .dato-atenciones .dato {
+  color: #6542a0;
+  background: linear-gradient(135deg, #f0eaff, #ddd0ff);
+  border-color: #d9caff;
+}
+:host ::ng-deep .rejilla-estadisticas .dato-atenciones .icono {
+  --dato-fondo: #fff;
+  --dato-icono: #7954ba;
+}
+
+/* Buscador y filtros */
+.busqueda-principal {
+  min-height: 58px;
+  border: 1px solid #cfe5da;
+  border-radius: 16px;
+  background: linear-gradient(100deg, #fff, #f2fbf6);
+  box-shadow: 0 6px 17px rgba(24,86,60,.07);
+}
+.busqueda-principal > mat-icon {
+  color: #07875d;
+  font-size: 26px;
+  width: 26px;
+  height: 26px;
+}
+.filtro-especie { filter: drop-shadow(0 4px 8px rgba(24,86,60,.05)); }
+.titulo-listado h2 { font-size: 1.35rem; }
+.contador-pacientes {
+  background: linear-gradient(135deg, #e0f8eb, #c8efda);
+  border-color: #b9e6ce;
+  box-shadow: 0 4px 10px rgba(8,123,83,.07);
+}
+
+/* Tarjetas de pacientes */
+.tarjeta-mascota {
+  border-radius: 21px;
+  border-color: #d5e9df;
+  background: linear-gradient(180deg, #fff 0%, #fbfffc 100%);
+  box-shadow: 0 8px 22px rgba(22,66,57,.075);
+}
+.foto-paciente {
+  height: 205px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.8), transparent 35%),
+    linear-gradient(135deg, #c9f0dc, #dceaff);
+}
+.etiqueta-especie {
+  padding: 7px 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #0b9b70, #07583e);
+}
+.tarjeta-mascota[data-especie='gato'] .etiqueta-especie {
+  color: #fff;
+  background: linear-gradient(135deg, #8961b5, #62418d);
+}
+.tarjeta-mascota[data-especie='ave'] .etiqueta-especie {
+  color: #fff;
+  background: linear-gradient(135deg, #d69a24, #a66a08);
+}
+.nombre-paciente h3 { font-size: 1.2rem; }
+.dato-propietario {
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: #f4faf7;
+}
+.dato-propietario mat-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border-radius: 10px;
+  color: #07875d;
+  background: #dff4e9;
+  box-sizing: border-box;
+}
+.salud-paciente {
+  padding: 14px;
+  border-color: #d6eee1;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #eaf8f0, #f3f8ff);
+}
+.salud-paciente mat-icon { color: #07875d; }
+.acciones-paciente {
+  gap: 7px;
+  padding: 12px 15px 16px;
+  background: linear-gradient(180deg, #fff, #f5fbf7);
+  border-top: 1px solid #edf4ef;
+}
+.acciones-paciente a { min-height: 36px; border-radius: 10px; }
+.acciones-paciente a[mat-flat-button] {
+  background: linear-gradient(135deg, #0b9b70, #07583e);
+}
+.acciones-paciente button mat-icon {
+  color: #557568;
+  transition: transform .18s ease, color .18s ease;
+}
+.acciones-paciente button:hover mat-icon {
+  color: #087b53;
+  transform: scale(1.13);
+}
+
+/* Panel lateral */
+.panel-lateral {
+  border-radius: 21px;
+  border-color: #cfe8da;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(183,235,210,.35), transparent 35%),
+    linear-gradient(160deg, #fff, #f2fbf6);
+  box-shadow: 0 10px 26px rgba(20,70,48,.09);
+}
+.icono-lateral {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  color: #fff;
+  background: linear-gradient(145deg, #0b9b70, #07583e);
+  box-shadow: 0 6px 14px rgba(8,123,83,.18);
+}
+.icono-lateral mat-icon { width: 29px; height: 29px; font-size: 29px; }
+.proxima-cita {
+  padding: 13px 10px;
+  border: 1px solid #e2f0e8;
+  border-radius: 14px;
+  background: rgba(255,255,255,.82);
+}
+.fecha-cita {
+  width: 52px;
+  height: 56px;
+  flex-basis: 52px;
+  color: #fff;
+  background: linear-gradient(145deg, #0b9b70, #087b53);
+  box-shadow: 0 5px 12px rgba(8,123,83,.16);
+}
+.recordatorio {
+  border-color: #cfe9dc;
+  color: #426c58;
+  background: linear-gradient(135deg, #e3f7eb, #edf6ff);
+  border-radius: 14px;
+}
+.recordatorio mat-icon { color: #087b53; }
+.panel-lateral > a { border-color: #a9d9c1; background: #fff; }
+
+/* Adaptación móvil */
+@media (max-width: 650px) {
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .dato {
+    min-height: 105px;
+    padding: 13px 11px;
+    gap: 9px;
+  }
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .icono {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+  }
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .icono mat-icon {
+    font-size: 26px;
+    width: 26px;
+    height: 26px;
+  }
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato strong { font-size: 1.7rem; }
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .dato > div > span {
+    font-size: .72rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .dato,
+  .acciones-paciente button mat-icon { transition: none; }
+}
+
+
+/* ACABADO PREMIUM: identidad VetCare y jerarquía visual más potente */
+.panel-control {
+  min-height: 158px;
+  padding: 30px 34px;
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 88% 15%, rgba(104,205,169,.25), transparent 24%),
+    linear-gradient(115deg, #d8f7e9 0%, #f0fcf7 48%, #dcecff 100%);
+  box-shadow: 0 16px 36px rgba(16,105,72,.13);
+}
+.icono-control {
+  width: 82px;
+  height: 82px;
+  flex-basis: 82px;
+  padding: 5px;
+  overflow: hidden;
+  border: 2px solid rgba(255,255,255,.95);
+  border-radius: 24px;
+  background: linear-gradient(145deg,#fff,#e9fff4);
+  box-shadow: 0 10px 24px rgba(8,123,83,.20);
+}
+.icono-control img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.titulo-control h1 { font-size: clamp(1.8rem, 3vw, 2.35rem); }
+.panel-control > a { min-height: 52px; padding-inline: 25px; font-size: .92rem; }
+.rejilla-estadisticas { gap: 18px; margin-bottom: 27px; }
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .dato {
+  min-height: 148px;
+  padding: 25px;
+  border-radius: 24px;
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .icono {
+  flex-basis: 76px;
+  width: 76px;
+  height: 76px;
+  padding: 5px;
+  border-radius: 22px;
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .imagen-icono {
+  border-radius: 17px;
+}
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato strong { font-size: 2.55rem; }
+:host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .etiqueta { font-size: .98rem; }
+.foto-paciente { height: 225px; }
+.tarjeta-mascota { border-radius: 24px; }
+.tarjeta-mascota mat-card-content { padding: 20px 19px 12px; }
+.salud-paciente { padding: 15px; border-radius: 16px; }
+.acciones-paciente { padding: 13px 16px 17px; }
+.panel-lateral { padding: 23px; border-radius: 24px; }
+
+@media (max-width: 650px) {
+  .panel-control { min-height: 0; padding: 20px; }
+  .icono-control { width: 62px; height: 62px; flex-basis: 62px; }
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .dato { min-height: 112px; padding: 13px; }
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .icono { flex-basis: 48px; width: 48px; height: 48px; border-radius: 14px; }
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato strong { font-size: 1.8rem; }
+  :host ::ng-deep .rejilla-estadisticas app-tarjeta-dato .etiqueta { font-size: .76rem; }
+}

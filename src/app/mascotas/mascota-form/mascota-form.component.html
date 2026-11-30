@@ -1,0 +1,137 @@
+<app-encabezado-pagina
+  titulo="{{ editando ? 'Editar ficha de mascota' : 'Registrar mascota y dueño' }}"
+  subtitulo="{{ editando ? 'Actualiza los datos del paciente y su responsable' : 'Completa los datos para crear la ficha' }}"
+  icono="pets"
+>
+  <a mat-stroked-button routerLink="/mascotas/listado"><mat-icon>arrow_back</mat-icon> Volver</a>
+</app-encabezado-pagina>
+
+<form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+  <div class="dos-columnas">
+    <!-- Datos de la mascota -->
+    <mat-card class="panel" appearance="outlined">
+      <mat-card-content>
+        <div class="titulo-seccion">
+          <app-avatar-mascota [especie]="form.controls.especie.value" [tamano]="52" />
+          <div>
+            <h2>Datos de la mascota</h2>
+            <span class="ayuda">{{ form.controls.nombre.value || 'Nombre de la mascota' }}</span>
+          </div>
+        </div>
+
+        <div class="foto-editor">
+          <img *ngIf="fotoActual" [src]="fotoActual" alt="Fotografía de la mascota" />
+          <app-avatar-mascota *ngIf="!fotoActual" [especie]="form.controls.especie.value" [tamano]="76" />
+          <div class="foto-editor-info">
+            <strong>Fotografía del paciente</strong>
+            <span class="ayuda">{{ nombreArchivo }}</span>
+            <label class="boton-foto"> <mat-icon>photo_camera</mat-icon> {{ fotoActual ? 'Cambiar fotografía' : 'Subir fotografía' }}
+              <input type="file" accept="image/*" (change)="seleccionarFoto($event)" />
+            </label>
+            <button *ngIf="fotoActual" mat-button color="warn" type="button" (click)="quitarFoto()">Quitar foto</button>
+          </div>
+        </div>
+
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombre" />
+          <mat-error>Escribe el nombre (mínimo 2 letras).</mat-error>
+        </mat-form-field>
+
+        <div class="fila">
+          <mat-form-field appearance="outline">
+            <mat-label>Especie</mat-label>
+            <mat-select formControlName="especie">
+              <mat-option *ngFor="let e of especies" [value]="e">{{ e | titlecase }}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Raza</mat-label>
+            <input matInput formControlName="raza" />
+            <mat-hint>Puede ser "Mestizo"</mat-hint>
+            <mat-error>Indica la raza.</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Fecha de nacimiento</mat-label>
+          <input matInput type="date" formControlName="fechaNacimiento" [max]="hoy" />
+          <mat-error *ngIf="tieneError('fechaNacimiento', 'required')">
+            Indica la fecha de nacimiento.
+          </mat-error>
+          <mat-error *ngIf="tieneError('fechaNacimiento', 'fechaFutura')">
+            La fecha no puede ser posterior a hoy.
+          </mat-error>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Datos del dueño -->
+    <mat-card class="panel" appearance="outlined" formGroupName="dueno">
+      <mat-card-content>
+        <div class="titulo-seccion">
+          <span class="icono-caja"><mat-icon>person</mat-icon></span>
+          <div>
+            <h2>Datos del dueño</h2>
+            <span class="ayuda">Contacto para recordatorios y avisos</span>
+          </div>
+        </div>
+
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Nombre completo</mat-label>
+          <input matInput formControlName="nombre" />
+          <mat-error>Escribe el nombre completo del dueño.</mat-error>
+        </mat-form-field>
+
+        <div class="fila">
+          <mat-form-field appearance="outline">
+            <mat-label>DNI</mat-label>
+            <input matInput formControlName="dni" inputmode="numeric" maxlength="8" />
+            <mat-error>El DNI debe tener 8 dígitos.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Celular</mat-label>
+            <input matInput formControlName="telefono" type="tel" inputmode="numeric" maxlength="9" />
+            <mat-error>Debe tener 9 dígitos y empezar con 9.</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="nombre&#64;correo.com" />
+          <mat-icon matSuffix>mail</mat-icon>
+          <mat-error>Escribe un correo válido.</mat-error>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="panel salud-form" appearance="outlined">
+    <mat-card-content>
+      <div class="titulo-seccion">
+        <span class="icono-caja"><mat-icon>vaccines</mat-icon></span>
+        <div><h2>Vacunas y próxima revisión</h2><span class="ayuda">Completa esta información según la cartilla y las indicaciones veterinarias.</span></div>
+      </div>
+      <div class="dos-columnas">
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Estado de vacunación</mat-label>
+          <input matInput formControlName="vacunas" placeholder="Ej. Vacunas al día / Pendiente de refuerzo" />
+          <mat-hint>Registra únicamente las vacunas verificadas en la cartilla.</mat-hint>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="campo-completo">
+          <mat-label>Próxima revisión</mat-label>
+          <input matInput type="date" formControlName="proximaRevision" [min]="hoy" />
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="acciones-formulario">
+    <a mat-stroked-button routerLink="/mascotas/listado">Cancelar</a>
+    <button mat-flat-button color="primary" type="submit">
+      <mat-icon>save</mat-icon> {{ editando ? 'Guardar cambios' : 'Guardar mascota' }}
+    </button>
+  </div>
+</form>

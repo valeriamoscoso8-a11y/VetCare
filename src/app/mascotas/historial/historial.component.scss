@@ -1,0 +1,402 @@
+
+/* ==========================================
+   VETCARE - DISEÑO PREMIUM HISTORIAL
+========================================== */
+
+:host {
+  display: block;
+  --verde-premium: #15966e;
+  --verde-oscuro: #087451;
+  --texto: #243b35;
+  --texto-suave: #71847d;
+}
+
+/* ==========================================
+   FICHA PRINCIPAL DE LA MASCOTA
+========================================== */
+
+.ficha {
+  margin-bottom: 24px;
+  border: 1px solid #ccebe0 !important;
+  border-radius: 24px !important;
+  background: linear-gradient(125deg, #ffffff 0%, #effbf6 55%, #e4f7ef 100%) !important;
+  box-shadow: 0 8px 28px rgba(25, 125, 91, .10) !important;
+  overflow: hidden;
+}
+
+.ficha mat-card-content {
+  padding: 22px !important;
+}
+
+.ficha-principal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0;
+    color: #173f34;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -.5px;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #71877e;
+    font-size: .95rem;
+  }
+
+  .boton-cita {
+    margin-left: auto;
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(15, 130, 76, .20);
+    transition: .25s ease;
+  }
+
+  .boton-cita:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 130, 76, .28);
+  }
+
+  a[mat-stroked-button] {
+    border-radius: 28px;
+    min-height: 44px;
+    border-color: #9acdb9;
+    color: #087451;
+    font-weight: 700;
+  }
+}
+
+.foto-ficha {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 23px;
+  border: 4px solid white;
+  box-shadow: 0 5px 16px rgba(20, 100, 70, .18);
+}
+
+/* ==========================================
+   INFORMACIÓN DE SALUD
+========================================== */
+
+.datos-salud-ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 17px 0;
+  color: #426e5c;
+  font-size: .9rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border-radius: 14px;
+    background: #dcf5e9;
+    border: 1px solid #c3ead6;
+    font-weight: 600;
+  }
+
+  mat-icon {
+    color: #07885c;
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ==========================================
+   DATOS DEL PROPIETARIO
+========================================== */
+
+.ficha-dueno {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 17px;
+  color: #344e43;
+  font-size: .92rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+
+  mat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    font-size: 19px;
+    border-radius: 11px;
+    color: #07885e;
+    background: #d9f4e8;
+  }
+}
+
+/* ==========================================
+   LÍNEA DE TIEMPO
+========================================== */
+
+.linea {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-left: 25px;
+  border-left: 4px solid #b8e6d2;
+  margin-left: 5px;
+}
+
+.registro {
+  position: relative;
+  border: 1px solid #d7e9e0 !important;
+  border-left: 6px solid #15966e !important;
+  border-radius: 20px !important;
+  background: linear-gradient(120deg, #ffffff, #f1fbf6) !important;
+  box-shadow: 0 6px 20px rgba(25, 100, 70, .08) !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(25, 100, 70, .13) !important;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: -38px;
+    top: 24px;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #15966e;
+    border: 4px solid #e3f7ed;
+    box-shadow: 0 0 0 3px rgba(21, 150, 110, .13);
+  }
+
+  &.pendiente {
+    border-left-color: #e9a23b !important;
+    background: linear-gradient(120deg, #ffffff, #fff8e9) !important;
+
+    &::before {
+      background: #e9a23b;
+      box-shadow: 0 0 0 3px rgba(233, 162, 59, .13);
+    }
+  }
+
+  &.cancelada {
+    border-left-color: #94a3b8 !important;
+    background: linear-gradient(120deg, #ffffff, #f3f5f8) !important;
+
+    &::before {
+      background: #94a3b8;
+    }
+  }
+}
+
+.registro mat-card-content {
+  padding: 22px !important;
+}
+
+.registro-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+
+  strong {
+    color: #263d34;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .ayuda {
+    margin-top: 6px;
+    color: #71847d;
+    font-size: .9rem;
+  }
+}
+
+/* ==========================================
+   DIAGNÓSTICO Y TRATAMIENTO
+========================================== */
+
+.resultado {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 20px;
+
+  > div {
+    padding: 16px;
+    border-radius: 16px;
+    background: #e8f6ff;
+    border: 1px solid #d1eafa;
+  }
+
+  > div:nth-child(2) {
+    background: #f1eaff;
+    border-color: #e2d5ff;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: #344b56;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #2877a2;
+}
+
+.resultado > div:nth-child(2) .rotulo {
+  color: #8052b5;
+}
+
+/* ==========================================
+   BOTÓN REGISTRAR ATENCIÓN
+========================================== */
+
+.boton-atencion {
+  margin-top: 16px;
+  min-height: 44px;
+  border-radius: 25px !important;
+  border-color: #8acdb1 !important;
+  color: #087451 !important;
+  font-weight: 700 !important;
+  transition: .25s ease;
+
+  mat-icon {
+    margin-right: 5px;
+  }
+
+  &:hover {
+    background: #ddf5e8 !important;
+    transform: translateY(-2px);
+  }
+}
+
+/* ==========================================
+   FORMULARIO DE ATENCIÓN
+========================================== */
+
+.form-atencion {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #e9f8f0, #f3faff);
+  border: 1px solid #cde9dc;
+}
+
+.campo-completo {
+  width: 100%;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+
+  button {
+    min-height: 42px;
+    border-radius: 25px;
+    font-weight: 700;
+  }
+}
+
+/* ==========================================
+   TÍTULOS
+========================================== */
+
+.subtitulo {
+  margin: 32px 0 20px;
+  color: #183e32;
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+/* ==========================================
+   RESPONSIVE - CELULARES
+========================================== */
+
+@media (min-width: 700px) {
+  .resultado {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 699px) {
+  .ficha mat-card-content {
+    padding: 16px !important;
+  }
+
+  .ficha-principal {
+    gap: 12px;
+
+    h2 {
+      font-size: 1.4rem;
+    }
+
+    .boton-cita {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+
+  .foto-ficha {
+    width: 70px;
+    height: 70px;
+  }
+
+  .ficha-dueno {
+    gap: 12px;
+  }
+
+  .datos-salud-ficha {
+    flex-direction: column;
+  }
+
+  .linea {
+    padding-left: 19px;
+  }
+
+  .registro mat-card-content {
+    padding: 16px !important;
+  }
+}
+
+
+/* Detalles finales: ficha clínica y cronología con más presencia */
+.ficha-principal { gap:20px; }
+.foto-ficha { width:100px; height:100px; border-radius:26px; }
+.ficha-dueno span { padding:7px 10px 7px 7px; border-radius:13px; background:rgba(255,255,255,.72); }
+.linea { gap:22px; }
+.registro { border-radius:22px !important; }
+.registro mat-card-content { padding:25px !important; }
+.registro-cabecera strong { font-size:1.12rem; }
+.resultado > div { min-height:105px; padding:19px; border-radius:18px; box-shadow:inset 0 1px 0 rgba(255,255,255,.8); }
+.resultado > div:first-child { background:linear-gradient(135deg,#e0f4ff,#f0f9ff); border-color:#cce8f8; }
+.resultado > div:nth-child(2) { background:linear-gradient(135deg,#eee5ff,#f8f3ff); border-color:#dfd0fa; }
+@media(max-width:699px) { .foto-ficha { width:76px; height:76px; } .registro mat-card-content { padding:17px !important; } }

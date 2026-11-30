@@ -1,0 +1,88 @@
+
+<section class="registro">
+  <mat-card class="formulario" appearance="outlined">
+    <mat-card-content>
+      <h1>Crear cuenta en VetCare</h1>
+      <p>Regístrate como propietario de mascotas.</p>
+
+      <form [formGroup]="form" (ngSubmit)="registrar()" novalidate>
+
+        <div class="dos-campos">
+          <mat-form-field appearance="outline">
+            <mat-label>Nombres</mat-label>
+            <input matInput formControlName="nombres" autocomplete="given-name"/>
+            <mat-error>Ingresa tus nombres.</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Apellidos</mat-label>
+            <input matInput formControlName="apellidos" autocomplete="family-name"/>
+            <mat-error>Ingresa tus apellidos.</mat-error>
+          </mat-form-field>
+        </div>
+
+        <mat-form-field appearance="outline" class="ancho">
+          <mat-label>Teléfono</mat-label>
+          <input matInput formControlName="telefono" autocomplete="tel"/>
+          <mat-error>Ingresa tu teléfono.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="ancho">
+          <mat-label>Correo electrónico</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="email"/>
+          <mat-error>Ingresa un correo válido.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="ancho">
+          <mat-label>Contraseña</mat-label>
+          <input matInput type="password" formControlName="password" autocomplete="new-password"/>
+          <mat-hint>Mínimo 8 caracteres.</mat-hint>
+          <mat-error>La contraseña debe tener al menos 8 caracteres.</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="ancho">
+          <mat-label>Confirmar contraseña</mat-label>
+          <input matInput type="password" formControlName="confirmar" autocomplete="new-password"/>
+          <mat-error>Confirma tu contraseña.</mat-error>
+        </mat-form-field>
+
+        <!-- Casilla de aceptación -->
+        <div class="aceptar-datos">
+          <input
+            type="checkbox"
+            id="acepta"
+            formControlName="acepta"
+          />
+
+          <label for="acepta">
+            Acepto el tratamiento de mis datos para gestionar mi cuenta.
+          </label>
+        </div>
+
+        <div *ngIf="error" class="aviso aviso-error" role="alert">
+          {{ error }}
+        </div>
+
+        <div *ngIf="mensaje" class="aviso aviso-exito" role="status">
+          {{ mensaje }}
+        </div>
+
+        <button
+          mat-flat-button
+          color="primary"
+          class="ancho boton"
+          type="submit"
+          [disabled]="cargando">
+          {{ cargando ? 'Creando cuenta...' : 'Crear cuenta' }}
+        </button>
+
+      </form>
+
+      <p class="pie-formulario">
+        ¿Ya tienes cuenta?
+        <a routerLink="/login">Inicia sesión</a>
+      </p>
+
+    </mat-card-content>
+  </mat-card>
+</section>

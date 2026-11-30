@@ -1,0 +1,22 @@
+ACTUALIZACION VETCARE - GESTION DE CITAS
+
+Se añadieron controles de gestión en Agenda:
+- Programar: cambia una cita activa al estado Programada.
+- Pendiente: cambia una cita activa al estado Pendiente.
+- Confirmar: cambia una cita activa al estado Confirmada.
+- Registrar atención: solicita diagnóstico y tratamiento; al guardar, finaliza la cita como Atendida.
+- Cancelar: cancela la cita y libera el horario.
+
+Los estados Atendida y Cancelada son finales y ya no muestran acciones de modificación.
+
+El registro de atención puede iniciarse desde Agenda o desde el Historial clínico de la mascota. Ambos módulos usan el mismo CitaService y el mismo almacenamiento local vet_citas, por lo que los cambios se reflejan automáticamente en el historial.
+
+Verificación técnica realizada en este entorno:
+- Angular compiler (ngc) para la aplicación: correcto.
+- Angular compiler (ngc) para los archivos de pruebas: correcto.
+
+Para ejecutar en Windows:
+1. Extraer el ZIP.
+2. Abrir la carpeta VetCare-Corregido en VS Code.
+3. Ejecutar npm install.
+4. Ejecutar npm start.

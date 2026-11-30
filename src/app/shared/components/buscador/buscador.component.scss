@@ -1,0 +1,26 @@
+:host {
+  --bs-body-color: #183c34;
+  --bs-body-bg: #fff;
+  --bs-border-color: #adcbc1;
+  --bs-border-radius: 0.65rem;
+  --bs-tertiary-bg: #e6f5ee;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.form-label {
+  color: #31594b;
+  font-weight: 600;
+}
+
+.input-group-text,
+.form-control,
+.btn {
+  min-height: 48px;
+  font-family: inherit;
+}
+
+.input-group-text {
+  color: #087b53;
+  background: #eaf7f0;
+}
