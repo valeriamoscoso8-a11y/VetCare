@@ -19,7 +19,7 @@ Esta versión funciona **sin Supabase ni servicios externos de autenticación**.
 1. Abre VetCare y selecciona **Regístrate aquí**.
 2. Completa nombres, apellidos, teléfono, correo y crea una contraseña de al menos 8 caracteres.
 3. Después de crear la cuenta, VetCare iniciará la sesión local.
-4. En visitas posteriores, ingresa con el mismo correo y contraseña en el mismo navegador.
+4. En visitas posteriores, ingresa con el mismo correo y contraseña que creastes en el mismo navegador.
 
 Cada cuenta nueva se registra con el rol `cliente` y accede al portal correspondiente. Las secciones internas de administración/veterinaria conservan sus restricciones por rol.
 
