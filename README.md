@@ -1,19 +1,18 @@
-
-# 🐾 VetCare – Sistema de Gestión Veterinaria
+#  VetCare – Sistema de Gestión Veterinaria
 
 **VetCare** es una aplicación web desarrollada para optimizar la gestión de una clínica veterinaria mediante el registro de mascotas, administración de citas y consulta de historiales clínicos.
 
 El sistema busca mejorar la organización de la atención veterinaria, facilitar el acceso a la información y ofrecer una experiencia intuitiva para los usuarios.
 
-🌐 **Aplicación publicada:**  
+ **Aplicación publicada:**  
 https://valeriamoscoso8-a11y.github.io/VetCare/
 
-💻 **Repositorio GitHub:**  
+ **Repositorio GitHub:**  
 https://github.com/valeriamoscoso8-a11y/VetCare
 
 ---
 
-## 🎯 Objetivo del proyecto
+##  Objetivo del proyecto
 
 Digitalizar los principales procesos de atención de una clínica veterinaria, permitiendo:
 
@@ -25,36 +24,64 @@ Digitalizar los principales procesos de atención de una clínica veterinaria, p
 - Registrar diagnósticos y tratamientos.
 - Consultar el historial clínico de cada mascota.
 
-## 🚀 Funcionalidades principales
+##  Funcionalidades principales
 
-### 1. Autenticación de usuarios
-- Registro de usuarios.
+### 1. Registro, inicio de sesión y acceso al sistema
+
+Para utilizar VetCare por primera vez, el usuario debe crear una cuenta antes de iniciar sesión.
+
+**Flujo de acceso al sistema:**
+
+1. El usuario ingresa a la aplicación VetCare.
+2. En la pantalla de inicio de sesión, selecciona la opción **«Regístrate aquí»** para crear una cuenta nueva.
+3. Completa el formulario de registro con sus nombres, apellidos, teléfono, correo electrónico y contraseña.
+4. El sistema valida los datos ingresados y registra la cuenta mediante Firebase Authentication.
+5. Una vez completado el registro, el usuario puede dirigirse al inicio de sesión.
+6. Ingresa utilizando el correo electrónico y la contraseña con los que creó su cuenta.
+7. El sistema verifica las credenciales mediante Firebase Authentication.
+8. Si los datos son correctos, permite el acceso y dirige al usuario a la página o portal correspondiente según su rol.
+
+**Características del acceso:**
+
+- Registro de nuevos usuarios.
 - Inicio y cierre de sesión.
+- Validación de credenciales.
 - Autenticación mediante Firebase Authentication.
-- Identificación de perfiles y roles de usuario.
+- Control de acceso mediante roles.
+- Navegación hacia el portal correspondiente.
+
+**Importante:** El usuario debe registrarse primero. No puede iniciar sesión con una cuenta que todavía no ha sido creada.
 
 ### 2. Gestión de mascotas
+
 - Registro de nuevas mascotas.
-- Información del propietario.
-- Listado y búsqueda de pacientes.
+- Información personal del propietario.
+- Listado de mascotas registradas.
+- Búsqueda de pacientes.
 - Edición y eliminación de registros.
 - Visualización de fotografías y datos de cada mascota.
+- Consulta de información individual.
 
 ### 3. Agenda de citas
+
 - Calendario de atención veterinaria.
 - Selección de mascota, fecha y hora.
 - Consulta de horarios disponibles.
 - Validación para evitar reservas duplicadas.
-- Confirmación y cancelación de citas.
+- Confirmación de citas.
+- Cancelación y actualización de estados.
 
 ### 4. Historial clínico
+
 - Información de cada mascota.
+- Datos del propietario.
 - Registro de vacunas.
 - Próximas revisiones.
 - Historial de citas.
 - Diagnósticos y tratamientos registrados.
 
-### 5. Gestión de estados
+### 5. Gestión de estados de las citas
+
 El sistema contempla los siguientes estados:
 
 - Programada.
@@ -62,6 +89,8 @@ El sistema contempla los siguientes estados:
 - Confirmada.
 - Atendida.
 - Cancelada.
+
+Cada cita relaciona una mascota con su fecha, hora y motivo de consulta. Cuando se registra la atención, también se almacena el diagnóstico y tratamiento correspondiente.
 
 ---
 
@@ -88,18 +117,18 @@ VetCare utiliza una arquitectura modular que organiza las funcionalidades y faci
 
 ### Módulos principales
 
-- **AuthModule:** registro e inicio de sesión.
-- **MascotasModule:** administración de mascotas e historial clínico.
-- **CitasModule:** programación y gestión de citas.
-- **SharedModule:** componentes, directivas, pipes y recursos compartidos.
-- **Core:** modelos, servicios, configuración y protección de rutas.
+- **AuthModule:** administra el registro e inicio de sesión.
+- **MascotasModule:** administra las mascotas y sus historiales clínicos.
+- **CitasModule:** gestiona la programación y administración de citas.
+- **SharedModule:** contiene componentes, directivas, pipes y recursos compartidos.
+- **Core:** contiene modelos, servicios, configuración y protección de rutas.
 
 ### Programación orientada a objetos
 
 El proyecto aplica principios de programación orientada a objetos mediante:
 
 - Interfaces para definir contratos.
-- Clases para representar entidades.
+- Clases para representar las entidades del sistema.
 - Herencia entre Persona y Dueño.
 - Encapsulamiento de atributos y operaciones.
 - Repositorios genéricos para reutilizar operaciones CRUD.
@@ -119,17 +148,19 @@ Se utiliza comunicación entre componentes mediante `@Input()` y `@Output()`.
 
 ### Directivas y pipes personalizados
 
-**Directiva:**
+**Directiva personalizada:**
+
 - `ResaltarProximaDirective`: permite destacar próximas citas.
 
-**Pipes:**
+**Pipes personalizados:**
+
 - `EstadoCitaPipe`: presenta los estados de las citas.
 - `FechaCortaPipe`: permite mostrar fechas resumidas.
 - `EdadMascotaPipe`: calcula la edad de las mascotas.
 
 ---
 
-## 📁 Estructura del proyecto
+##  Estructura del proyecto
 
 ```text
 VetCare/
@@ -171,17 +202,26 @@ VetCare/
 
 ##  Almacenamiento de información
 
-El proyecto utiliza dos mecanismos:
+El proyecto utiliza dos mecanismos principales:
 
-**Firebase Authentication**
-- Gestiona el registro e inicio de sesión mediante correo electrónico y contraseña.
+### Firebase Authentication
 
-**localStorage**
-- Almacena localmente los registros de mascotas y citas.
-- Mantiene los datos en el navegador.
-- No constituye una base de datos centralizada ni sincroniza automáticamente los registros entre dispositivos.
+Se utiliza para:
 
-Por esta razón, la versión actual está orientada a una demostración académica y requiere una solución de almacenamiento compartido y controles adicionales para utilizarse en una clínica real.
+- Registrar cuentas de usuario.
+- Autenticar mediante correo electrónico y contraseña.
+- Gestionar el inicio y cierre de sesión.
+
+### localStorage
+
+Se utiliza para:
+
+- Almacenar localmente los registros de mascotas.
+- Guardar las citas registradas.
+- Mantener la información en el navegador.
+- Recuperar los datos almacenados durante posteriores visitas desde el mismo navegador.
+
+**Consideración importante:** Los registros guardados en localStorage no constituyen una base de datos centralizada ni se sincronizan automáticamente entre dispositivos. Por ello, la versión actual está orientada a una demostración académica y requiere almacenamiento compartido y controles adicionales para utilizarse en una clínica real.
 
 ---
 
@@ -189,10 +229,10 @@ Por esta razón, la versión actual está orientada a una demostración académi
 
 ### Requisitos previos
 
-- Node.js.
+- Node.js compatible con Angular 18.
 - npm.
 - Visual Studio Code (recomendado).
-- Acceso a la configuración del proyecto Firebase para la autenticación.
+- Acceso a la configuración de Firebase Authentication del proyecto.
 
 ### 1. Clonar el repositorio
 
@@ -200,13 +240,13 @@ Por esta razón, la versión actual está orientada a una demostración académi
 git clone https://github.com/valeriamoscoso8-a11y/VetCare.git
 ```
 
-### 2. Ingresar a la carpeta
+### 2. Ingresar a la carpeta del proyecto
 
 ```bash
 cd VetCare
 ```
 
-### 3. Instalar dependencias
+### 3. Instalar las dependencias
 
 ```bash
 npm install
@@ -226,7 +266,7 @@ http://localhost:4200
 
 ---
 
-## 🧪 Pruebas y validación
+##  Pruebas y validación
 
 El proyecto incluye pruebas unitarias para diferentes elementos de la aplicación.
 
@@ -251,15 +291,15 @@ Para compilar la aplicación:
 npm run build
 ```
 
-La compilación permite verificar la generación de los archivos necesarios para publicar el proyecto.
+El proyecto también cuenta con un flujo de integración continua mediante GitHub Actions para automatizar la instalación de dependencias, ejecución de pruebas y compilación.
 
 ---
 
-## 🌐 Publicación
+##  Publicación del proyecto
 
 La aplicación se encuentra publicada mediante GitHub Pages.
 
-**Enlace de acceso:**
+**Enlace de acceso a VetCare:**
 
 https://valeriamoscoso8-a11y.github.io/VetCare/
 
@@ -269,7 +309,7 @@ https://github.com/valeriamoscoso8-a11y/VetCare
 
 ---
 
-## 👥 Integrantes del proyecto
+##  Integrantes del proyecto
 
 - Jennifer Aguirre Rojas.
 - Valeria Moscoso Mesías.
@@ -278,7 +318,7 @@ https://github.com/valeriamoscoso8-a11y/VetCare
 
 ---
 
-## 🎓 Proyecto académico
+##  Información académica
 
 **Unidad didáctica:** Desarrollo de Interfaces 3.
 
@@ -288,7 +328,7 @@ https://github.com/valeriamoscoso8-a11y/VetCare
 
 ---
 
-## 💚 VetCare
+##  VetCare
 
 **Cuidamos cada etapa de la atención de tu mascota.**
 
